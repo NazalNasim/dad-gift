@@ -1,0 +1,750 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:
+    "Segoe UI",
+    Tahoma,
+    Geneva,
+    Verdana,
+    sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+/* =========================
+   INTRO PAGE
+========================= */
+
+.intro-page{
+    min-height:100vh;
+    background:
+    linear-gradient(
+        to bottom,
+        #03061a 0%,
+        #071330 40%,
+        #111d48 100%
+    );
+
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+/* =========================
+   STARS
+========================= */
+
+.stars{
+    position:absolute;
+    inset:0;
+
+    background-image:
+    radial-gradient(
+        white 1px,
+        transparent 1px
+    );
+
+    background-size:
+    50px 50px;
+
+    opacity:.7;
+
+    animation:
+    starsMove 80s linear infinite;
+}
+
+@keyframes starsMove{
+
+    from{
+        transform:
+        translateY(0);
+    }
+
+    to{
+        transform:
+        translateY(-500px);
+    }
+
+}
+
+/* =========================
+   MOON
+========================= */
+
+.moon{
+    position:absolute;
+    top:60px;
+    right:10%;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        #fff,
+        #ddd
+    );
+
+    box-shadow:
+        0 0 30px #fff,
+        0 0 70px #fff;
+
+    animation:
+    moonGlow 4s infinite;
+}
+
+@keyframes moonGlow{
+
+    50%{
+        box-shadow:
+        0 0 50px white,
+        0 0 100px white;
+    }
+
+}
+
+/* =========================
+   CLOUDS
+========================= */
+
+.cloud{
+    position:absolute;
+
+    width:250px;
+    height:80px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        .08
+    );
+
+    border-radius:100px;
+    filter:blur(5px);
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:inherit;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:90px;
+    height:90px;
+    top:-30px;
+    left:40px;
+}
+
+.cloud::after{
+    width:110px;
+    height:110px;
+    top:-45px;
+    right:40px;
+}
+
+.cloud1{
+    top:120px;
+    left:-300px;
+
+    animation:
+    moveCloud1
+    55s linear infinite;
+}
+
+.cloud2{
+    top:250px;
+    left:-250px;
+
+    animation:
+    moveCloud2
+    70s linear infinite;
+}
+
+.cloud3{
+    top:380px;
+    left:-350px;
+
+    animation:
+    moveCloud3
+    90s linear infinite;
+}
+
+@keyframes moveCloud1{
+    to{
+        transform:
+        translateX(
+            1800px
+        );
+    }
+}
+
+@keyframes moveCloud2{
+    to{
+        transform:
+        translateX(
+            2000px
+        );
+    }
+}
+
+@keyframes moveCloud3{
+    to{
+        transform:
+        translateX(
+            2200px
+        );
+    }
+}
+
+/* =========================
+   WELCOME
+========================= */
+
+.welcome-container{
+    position:relative;
+    z-index:20;
+    width:90%;
+    max-width:900px;
+}
+
+.main-title{
+
+    font-size:
+    clamp(
+        2rem,
+        4vw,
+        3.5rem
+    );
+
+    line-height:1.3;
+
+    margin-bottom:25px;
+
+    text-shadow:
+    0 0 20px
+    rgba(
+        255,
+        255,
+        255,
+        .4
+    );
+}
+
+#instructionText{
+
+    font-size:
+    clamp(
+        1rem,
+        2vw,
+        1.4rem
+    );
+
+    opacity:.9;
+    margin-bottom:50px;
+}
+
+/* =========================
+   CAKE
+========================= */
+
+#cakeContainer{
+    position:relative;
+}
+
+#cake{
+
+    font-size:
+    clamp(
+        120px,
+        20vw,
+        220px
+    );
+
+    cursor:pointer;
+
+    user-select:none;
+
+    animation:
+    cakeGlow
+    2s infinite;
+}
+
+@keyframes cakeGlow{
+
+    0%{
+        transform:
+        scale(1);
+
+        filter:
+        drop-shadow(
+            0 0 15px gold
+        );
+    }
+
+    50%{
+        transform:
+        scale(1.05);
+
+        filter:
+        drop-shadow(
+            0 0 45px gold
+        );
+    }
+
+    100%{
+        transform:
+        scale(1);
+
+        filter:
+        drop-shadow(
+            0 0 15px gold
+        );
+    }
+
+}
+
+/* =========================
+   CANDLES
+========================= */
+
+.candles{
+
+    display:flex;
+    justify-content:center;
+    gap:20px;
+
+    margin-bottom:-20px;
+}
+
+.candle{
+    width:12px;
+    height:55px;
+    background:
+    linear-gradient(
+        white,
+        #ddd
+    );
+
+    border-radius:10px;
+
+    position:relative;
+}
+
+.flame{
+    position:absolute;
+    width:20px;
+    height:20px;
+
+    background:
+    radial-gradient(
+        yellow,
+        orange
+    );
+
+    border-radius:50%;
+
+    top:-22px;
+    left:-4px;
+
+    animation:
+    flicker .25s infinite;
+}
+
+@keyframes flicker{
+
+    0%{
+        transform:
+        rotate(-4deg)
+        scale(1);
+    }
+
+    50%{
+        transform:
+        rotate(4deg)
+        scale(1.15);
+    }
+
+    100%{
+        transform:
+        rotate(-4deg)
+        scale(1);
+    }
+
+}
+
+/* Candle Off */
+
+.flame.off{
+    opacity:0;
+}
+
+/* =========================
+   SMOKE
+========================= */
+
+.smoke{
+
+    position:absolute;
+
+    width:15px;
+    height:15px;
+
+    background:
+    rgba(
+        255,
+        255,
+        255,
+        .5
+    );
+
+    border-radius:50%;
+
+    animation:
+    smoke
+    2s forwards;
+}
+
+@keyframes smoke{
+
+    from{
+        opacity:1;
+
+        transform:
+        translateY(0)
+        scale(1);
+    }
+
+    to{
+        opacity:0;
+
+        transform:
+        translateY(-80px)
+        scale(3);
+    }
+
+}
+
+/* =========================
+   FADE SCREEN
+========================= */
+
+#fadeScreen{
+
+    position:fixed;
+    inset:0;
+
+    background:black;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:
+    opacity
+    2s;
+}
+
+#fadeScreen.show{
+    opacity:1;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti{
+
+    position:fixed;
+
+    width:12px;
+    height:12px;
+
+    border-radius:3px;
+
+    animation:
+    confettiFall
+    4s linear forwards;
+}
+
+@keyframes confettiFall{
+
+    from{
+        transform:
+        translateY(-100px)
+        rotate(0deg);
+    }
+
+    to{
+        transform:
+        translateY(120vh)
+        rotate(720deg);
+    }
+
+}
+
+/* =========================
+   LANTERNS
+========================= */
+
+.lantern{
+
+    position:absolute;
+
+    width:35px;
+    height:55px;
+
+    background:
+    linear-gradient(
+        orange,
+        gold
+    );
+
+    border-radius:15px;
+
+    box-shadow:
+    0 0 25px orange;
+}
+
+.lantern::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:2px;
+    height:25px;
+
+    background:white;
+
+    left:50%;
+    top:55px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .moon{
+        width:90px;
+        height:90px;
+    }
+
+    .candles{
+        gap:12px;
+    }
+
+    .candle{
+        height:45px;
+    }
+
+    .main-title{
+        padding:
+        0 15px;
+    }
+
+}
+/* =========================
+   MAIN PAGE FIX (IMPORTANT)
+========================= */
+
+.main-page{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.hero-img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid gold;
+    box-shadow:0 0 25px gold;
+}
+
+.title{
+    font-size:2.5rem;
+    margin-top:15px;
+}
+
+.subtitle{
+    opacity:.8;
+    margin-top:10px;
+}
+
+/* NAV GRID */
+.nav-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.nav-card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    backdrop-filter:blur(10px);
+    border: 1px solid rgba(255,255,255,0.14);
+}
+
+.nav-card:hover{
+    transform:scale(1.05);
+    background:rgba(255,215,0,0.2);
+    box-shadow:0 0 20px gold;
+}
+
+.section-heading{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:16px;
+    justify-content:center;
+}
+
+.section-heading h2{
+    margin:0;
+}
+
+.section-icon{
+    width:52px;
+    height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:16px;
+    background:rgba(255,255,255,0.16);
+    font-size:1.4rem;
+}
+
+.section-img{
+    width:48px;
+    height:48px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* SPLIT COLUMN SECTIONS */
+.split-sections{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin:20px;
+}
+
+@media (max-width:900px){
+    .split-sections{
+        grid-template-columns:1fr;
+    }
+}
+
+/* GLASS SECTION */
+.glass-section{
+    margin:20px;
+    padding:20px;
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+}
+
+/* GALLERY FIX */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:10px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.section-img{
+    width:48px;
+    height:48px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.15);
+    object-fit:cover;
+    padding:8px;
+}
+
+.timeline{
+    list-style:none;
+    padding:0;
+}
+
+.timeline li{
+    padding:10px;
+    border-left:3px solid gold;
+    margin:10px 0;
+    padding-left:15px;
+}
+
+/* FINAL SECTION */
+.final{
+    text-align:center;
+    padding:30px;
+}
+
+.final button{
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    background:gold;
+    cursor:pointer;
+    font-weight:bold;
+}
+@media(max-width:500px){
+
+    #cake{
+        font-size:140px;
+    }
+
+    #instructionText{
+        font-size:1rem;
+    }
+
+    .candles{
+        gap:10px;
+    }
+
+}
